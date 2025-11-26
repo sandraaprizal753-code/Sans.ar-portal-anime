@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sans.ar — Nonton Anime</title>
+  <style>
+    :root{
+      --bg:#061423;
+      --card:#0b2335;
+      --accent:#f3b024; /* gold */
+      --muted:#9bb7c6;
+      --glass: rgba(255,255,255,0.04);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#02101a);color:#e6f7ff;min-height:100vh}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);backdrop-filter: blur(6px);position:sticky;top:0;z-index:50}
+    .logo{display:flex;align-items:center;gap:14px}
+    .logo svg{width:56px;height:56px}
+    .site-title{font-weight:800;letter-spacing:1px;font-size:20px;color:var(--accent)}
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:#08202a;padding:10px 14px;border-radius:10px;font-weight:700;border:none;cursor:pointer}
+    .search{background:var(--glass);padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+    .container{max-width:1150px;margin:28px auto;padding:0 20px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:start}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,0.03)}
+    .hero h1{margin:0;font-size:36px;color:var(--accent)}
+    .muted{color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:18px}
+    .card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.02)}
+    .poster{height:250px;background:linear-gradient(180deg,#0c2f3f,#042635);display:flex;align-items:center;justify-content:center;font-weight:800;color:rgba(255,255,255,0.06);font-size:28px}
+    .card-body{padding:12px}
+    .ep{display:flex;justify-content:space-between;align-items:center}
+    .tag{background:rgba(0,0,0,0.15);padding:6px 8px;border-radius:8px;font-size:13px}
+
+    footer{padding:18px;text-align:center;color:var(--muted);margin-top:36px}
+
+    /* modal player */
+    .modal{position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0.85));display:none;align-items:center;justify-content:center;z-index:200}
+    .modal.open{display:flex}
+    .player{width:min(1000px,95%);background:#02131a;border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.04)}
+    .player video{width:100%;height:540px;background:#000;border-radius:8px}
+    .close{margin-top:10px;text-align:right}
+    .close button{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;color:var(--muted)}
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .poster{height:180px}
+      .player video{height:300px}
+    }
+
+    /* subtle hover */
+    .card:hover{transform:translateY(-6px);transition:transform .18s}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <!-- Original pirate-inspired SVG logo (inspired by maritime/adventure, NOT a replica of any trademark) -->
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="#ffd37d" />
+            <stop offset="1" stop-color="#f3b024" />
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="58" fill="none" stroke="url(#g)" stroke-width="4" />
+        <path d="M60 26 L72 54 L60 70 L48 54 Z" fill="#ffd37d" opacity="0.98"/>
+        <path d="M24 78 C34 60,46 54,60 54 C74 54,86 60,96 78" stroke="#ffd37d" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="60" cy="60" r="10" fill="#08202a" stroke="url(#g)" stroke-width="2"/>
+        <text x="60" y="98" font-family="Inter,Arial" font-size="14" text-anchor="middle" fill="#ffd37d">Sans.ar</text>
+      </svg>
+      <div>
+        <div class="site-title">Sans.ar</div>
+        <div class="muted" style="font-size:12px">Nonton anime — tema: petualangan & bajak laut</div>
+      </div>
+    </div>
+    <nav>
+      <input class="search" placeholder="Cari anime, episode..." id="q" />
+      <button class="btn" id="playNow">Tonton Sekarang</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Sans.ar — Dunia Animasi Bajak Laut</h1>
+        <p class="muted">Situs ini adalah contoh desain bertema "petualangan laut" terinspirasi dari estetika genre anime bajak laut. Gunakan halaman ini sebagai prototipe UI — tambahkan streaming backend dan lisensi konten setelah pengembangan.</p>
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div class="tag">Kategori: Petualangan</div>
+          <div class="tag">Update: Contoh</div>
+        </div>
+
+        <div style="margin-top:16px">
+          <h3 style="margin:0 0 8px 0">Tonton Populer</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" onclick="openPlayer('sample1.mp4')">Episode 1</button>
+            <button class="btn" onclick="openPlayer('sample2.mp4')">Episode 2</button>
+            <button class="btn" onclick="openPlayer('sample3.mp4')">Episode 3</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h3 style="margin-top:0">Detail Rilis</h3>
+        <p class="muted">Contoh data — ganti dengan metadata asli (studio, tahun, rating) saat mengisi katalog.</p>
+        <ul class="muted" style="padding-left:18px">
+          <li>Studio: Contoh Studio</li>
+          <li>Tahun: 2025</li>
+          <li>Durasi: 24m / episode</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section>
+      <h2 style="margin-top:22px">Katalog</h2>
+      <div class="grid" id="catalog">
+        <!-- sample cards -->
+        <div class="card">
+          <div class="poster">LOGO STYLE A</div>
+          <div class="card-body">
+            <div style="font-weight:800">Grand Sea Voyage</div>
+            <div class="ep muted">Episode 1 <span class="tag">24m</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="poster">LOGO STYLE B</div>
+          <div class="card-body">
+            <div style="font-weight:800">Treasure of the Waves</div>
+            <div class="ep muted">Episode 12 <span class="tag">24m</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="poster">LOGO STYLE C</div>
+          <div class="card-body">
+            <div style="font-weight:800">Captain's Oath</div>
+            <div class="ep muted">Episode 4 <span class="tag">24m</span></div>
+          </div>
+        </div>
+
+        <!-- more cards can be appended by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © Sans.ar — Template desain. Pastikan memegang hak distribusi untuk semua konten.
+  </footer>
+
+  <!-- modal player -->
+  <div class="modal" id="modal">
+    <div class="player">
+      <video id="video" controls poster="" src="" preload="metadata"></video>
+      <div class="close"><button onclick="closePlayer()">Tutup</button></div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const video = document.getElementById('video');
+
+    function openPlayer(src){
+      // contoh: src bisa di-set ke file lokal atau streaming URL
+      video.src = src || '';
+      video.play().catch(()=>{});
+      modal.classList.add('open');
+    }
+    function closePlayer(){
+      video.pause();
+      video.src = '';
+      modal.classList.remove('open');
+    }
+
+    document.getElementById('playNow').addEventListener('click', ()=>{
+      // buka player dengan sample
+      openPlayer('sample1.mp4');
+    });
+
+    // contoh: menambahkan item katalog via JS
+    const catalog = document.getElementById('catalog');
+    const more = [
+      {title:'Island of Storms', ep:'Episode 7'},
+      {title:'Sails of Destiny', ep:'Episode 2'}
+    ];
+    more.forEach(it=>{
+      const c = document.createElement('div'); c.className='card';
+      c.innerHTML = `<div class="poster">POSTER</div><div class="card-body"><div style="font-weight:800">${it.title}</div><div class="ep muted">${it.ep} <span class="tag">24m</span></div></div>`;
+      catalog.appendChild(c);
+    });
+
+    // sederhana: pencarian yang menyaring judul di katalog
+    document.getElementById('q').addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase();
+      Array.from(catalog.children).forEach(card=>{
+        const t = card.querySelector('.card-body div').textContent.toLowerCase();
+        card.style.display = t.includes(q) ? '' : 'none';
+      })
+    });
+
+    // accessible close modal on ESC
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closePlayer(); });
+  </script>
+</body>
+</html>
